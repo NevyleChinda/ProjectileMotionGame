@@ -100,7 +100,7 @@ public class ProjectileMotionGame {
         double angleInRadians = Math.toRadians(angle);
         // at landing, d_y = 0 and time of flight t = (2 * v * sin(θ)) / g
         double timeOfFlight = (2 * power * Math.sin(angleInRadians)) / GRAVITATION_CONSTANT;
-        double distance = power * Math.cos(angleInRadians) * timeOfFlight;
+        double distance = Math.round(power * Math.cos(angleInRadians) * timeOfFlight);
         // Add starting position to get final landing coordinate
         double landingX = startingX + distance;
 
@@ -111,16 +111,16 @@ public class ProjectileMotionGame {
      * 2 players, alternating shots checking and @returns the player number who wins
      */
     public static int runGame(Scanner input, String player1Name, String player2Name) {
-        double player1X = Math.random() * 400;
-        double player2X = Math.random() * 400;
+        double player1X = Math.round(Math.random() * 400);
+        double player2X = Math.round(Math.random() * 400);
 
-        System.out.println(player1Name + " is at position " + player1X);
-        System.out.println(player2Name + " is at position " + player2X);
+        System.out.println(player1Name + " is at position " + player1X + "m");
+        System.out.println(player2Name + " is at position " + player2X + "m");
 
         while (true) {
             System.out.println("\n" + player1Name + "'s turn:");
             double shot1 = getImpact(input, player1X);
-            System.out.println(player1Name + "'s shot landed at x = " + shot1);
+            System.out.println(player1Name + "'s shot landed at x = " + shot1 + "m");
 
             if (Math.abs(shot1 - player2X) < 1) {
                 System.out.println(player1Name + " wins!");
@@ -129,7 +129,7 @@ public class ProjectileMotionGame {
 
             System.out.println("\n" + player2Name + "'s turn:");
             double shot2 = getImpact(input, player2X);
-            System.out.println(player2Name + "'s shot landed at x = " + shot2);
+            System.out.println(player2Name + "'s shot landed at x = " + shot2 + "m");
 
             if (Math.abs(shot2 - player1X) < 1) {
                 System.out.println(player2Name + " wins!");
