@@ -74,7 +74,7 @@ public class ProjectileMotionGame {
     /**
      * This uses the first 2 methods to determine and @return the x coordinate where the shot lands
      */
-    public static double getImpact() {
+    public static double getImpact(Scanner input, double startingX) {
         double power = getPower();
         double angle = getAngle();
         double angleInRadians = Math.toRadians(angle);
@@ -86,4 +86,35 @@ public class ProjectileMotionGame {
 
     return landingX;
     }
+    /**
+     * 2 players, alternating shots checking and @returns the player number who wins
+     */
+    public static int runGame(Scanner input, String player1Name, String player2Name) {
+    double player1X = Math.random() * 120;
+    double player2X = Math.random() * 120;
+
+    System.out.println(player1Name + " is at position " + player1X);
+    System.out.println(player2Name + " is at position " + player2X);
+
+    while (true) {
+        System.out.println("\n" + player1Name + "'s turn:");
+        double shot1 = getImpact(input, player1X);
+        System.out.println(player1Name + "'s shot landed at x = " + shot1);
+
+        if (Math.abs(shot1 - player2X) < 1) {
+            System.out.println(player1Name + " wins!");
+            return 1;
+        }
+
+        System.out.println("\n" + player2Name + "'s turn:");
+        double shot2 = getImpact(input, player2X);
+        System.out.println(player2Name + "'s shot landed at x = " + shot2);
+
+        if (Math.abs(shot2 - player1X) < 1) {
+            System.out.println(player2Name + " wins!");
+            return 2;
+        }
+    }
 }
+}
+
