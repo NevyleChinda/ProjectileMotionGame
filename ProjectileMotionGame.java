@@ -71,4 +71,19 @@ public class ProjectileMotionGame {
         }
         return angle;
     }
+    /**
+     * This uses the first 2 methods to determine and @return the x coordinate where the shot lands
+     */
+    public static double getImpact() {
+        double power = getPower();
+        double angle = getAngle();
+        double angleInRadians = Math.toRadians(angle);
+        // at landing, d_y = 0 and time of flight t = (2 * v * sin(θ)) / g
+        double timeOfFlight = (2 * power * Math.sin(angleInRadians)) / GRAVITATION_CONSTANT;
+        double distance = power * Math.cos(angleInRadians) * timeOfFlight;
+        // Add starting position to get final landing coordinate
+    double landingX = startingX + distance;
+
+    return landingX;
+    }
 }
