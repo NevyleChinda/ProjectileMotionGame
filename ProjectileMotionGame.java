@@ -46,5 +46,29 @@ public class ProjectileMotionGame {
     
     }
 
- 
+    /**
+     * This takes the angle and validates if it is within range
+     * @return angle if within range
+     */
+    public static double getAngle() {
+        Scanner input = new Scanner(System.in);
+        double angle = 0;
+        boolean validInput = false; 
+
+        while (!validInput) {
+            System.out.print("Enter the angle (degrees) [0-180]: ");
+            if (input.hasNextDouble()) {
+                angle = input.nextDouble();
+                if (angle >= 0 && angle <= 180) {
+                    validInput = true;
+                } else {
+                    System.out.println("Invalid input. Please enter a value between 0 and 180.");
+                }
+            } else {
+                System.out.println("Invalid input. Please enter a numeric value.");
+                input.next(); // Clear the invalid input
+            }
+        }
+        return angle;
+    }
 }
