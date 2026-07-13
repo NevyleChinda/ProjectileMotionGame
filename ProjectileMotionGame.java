@@ -6,24 +6,46 @@
 import java.util.Scanner;
 
 public class ProjectileMotionGame {
+
+    static final double GRAVITATION_CONSTANT = 9.81;
+
     public static void main(String[] args) {
+
         Scanner input = new Scanner(System.in);
+        System.out.print("Enter Player 1's name: ");
+        String player1Name = input.next();
+        System.out.print("Enter Player 2's name: ");
+        String player2Name = input.next();
 
-        // Declarations
-        double initialVelocity = 0;
-        double initialAngle = 0;
-        final double GRAVITATION_CONSTANT = 9.81;
-        double height = 0;
-        double distance = 0;
+        int player1Score = 0;
+        int player2Score = 0;
+        boolean playAgain = true;
 
+        while (playAgain) {
+            int winner = runGame(input, player1Name, player2Name);
+            if (winner == 1) {
+                player1Score++;
+            } else {
+                player2Score++;
+            }
+
+            System.out.println("\nScore: " + player1Name + " = " + player1Score
+                + ", " + player2Name + " = " + player2Score);
+
+            System.out.print("\nPlay again? (yes/no): ");
+            String response = input.next();
+            playAgain = response.equalsIgnoreCase("yes");
+        }
+
+        System.out.println("Thanks for playing!");
+        input.close();
     }
 
     /**
      * This takes the velocity and validates if it is within range
      * @return power if within range
      */
-    public static double getPower() {
-        Scanner input = new Scanner(System.in);
+    public static double getPower(Scanner input) {
         double power = 0;
         boolean validInput = false;
 
@@ -42,18 +64,15 @@ public class ProjectileMotionGame {
             }
         }
         return power;
-
-    
     }
 
     /**
      * This takes the angle and validates if it is within range
      * @return angle if within range
      */
-    public static double getAngle() {
-        Scanner input = new Scanner(System.in);
+    public static double getAngle(Scanner input) {
         double angle = 0;
-        boolean validInput = false; 
+        boolean validInput = false;
 
         while (!validInput) {
             System.out.print("Enter the angle (degrees) [0-180]: ");
@@ -71,50 +90,51 @@ public class ProjectileMotionGame {
         }
         return angle;
     }
+
     /**
      * This uses the first 2 methods to determine and @return the x coordinate where the shot lands
      */
     public static double getImpact(Scanner input, double startingX) {
-        double power = getPower();
-        double angle = getAngle();
+        double power = getPower(input);
+        double angle = getAngle(input);
         double angleInRadians = Math.toRadians(angle);
         // at landing, d_y = 0 and time of flight t = (2 * v * sin(θ)) / g
         double timeOfFlight = (2 * power * Math.sin(angleInRadians)) / GRAVITATION_CONSTANT;
         double distance = power * Math.cos(angleInRadians) * timeOfFlight;
         // Add starting position to get final landing coordinate
-    double landingX = startingX + distance;
+        double landingX = startingX + distance;
 
-    return landingX;
+        return landingX;
     }
+
     /**
      * 2 players, alternating shots checking and @returns the player number who wins
      */
     public static int runGame(Scanner input, String player1Name, String player2Name) {
-    double player1X = Math.random() * 120;
-    double player2X = Math.random() * 120;
+        double player1X = Math.random() * 400;
+        double player2X = Math.random() * 400;
 
-    System.out.println(player1Name + " is at position " + player1X);
-    System.out.println(player2Name + " is at position " + player2X);
+        System.out.println(player1Name + " is at position " + player1X);
+        System.out.println(player2Name + " is at position " + player2X);
 
-    while (true) {
-        System.out.println("\n" + player1Name + "'s turn:");
-        double shot1 = getImpact(input, player1X);
-        System.out.println(player1Name + "'s shot landed at x = " + shot1);
+        while (true) {
+            System.out.println("\n" + player1Name + "'s turn:");
+            double shot1 = getImpact(input, player1X);
+            System.out.println(player1Name + "'s shot landed at x = " + shot1);
 
-        if (Math.abs(shot1 - player2X) < 1) {
-            System.out.println(player1Name + " wins!");
-            return 1;
-        }
+            if (Math.abs(shot1 - player2X) < 1) {
+                System.out.println(player1Name + " wins!");
+                return 1;
+            }
 
-        System.out.println("\n" + player2Name + "'s turn:");
-        double shot2 = getImpact(input, player2X);
-        System.out.println(player2Name + "'s shot landed at x = " + shot2);
+            System.out.println("\n" + player2Name + "'s turn:");
+            double shot2 = getImpact(input, player2X);
+            System.out.println(player2Name + "'s shot landed at x = " + shot2);
 
-        if (Math.abs(shot2 - player1X) < 1) {
-            System.out.println(player2Name + " wins!");
-            return 2;
+            if (Math.abs(shot2 - player1X) < 1) {
+                System.out.println(player2Name + " wins!");
+                return 2;
+            }
         }
     }
 }
-}
-
