@@ -16,8 +16,35 @@ public class ProjectileMotionGame {
         double height = 0;
         double distance = 0;
 
- 
-
     }
 
+    /**
+     * This takes the velocity and validates if it is within range
+     * @return power if within range
+     */
+    public static double getPower() {
+        Scanner input = new Scanner(System.in);
+        double power = 0;
+        boolean validInput = false;
+
+        while (!validInput) {
+            System.out.print("Enter the power (m/s) [1-1000]: ");
+            if (input.hasNextDouble()) {
+                power = input.nextDouble();
+                if (power >= 1 && power <= 1000) {
+                    validInput = true;
+                } else {
+                    System.out.println("Invalid input. Please enter a value between 1 and 1000.");
+                }
+            } else {
+                System.out.println("Invalid input. Please enter a numeric value.");
+                input.next(); // Clear the invalid input
+            }
+        }
+        return power;
+
+    
+    }
+
+ 
 }
